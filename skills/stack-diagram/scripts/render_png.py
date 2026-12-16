@@ -47,7 +47,7 @@ def main():
     # Japanese text renders with Chinese-variant glyphs when no JP font is installed
     import subprocess
     try:
-        ja = subprocess.run(["fc-list", ":lang=ja"], capture_output=True, text=True).stdout
+        ja = subprocess.run(["fc-list", ":lang=ja"], capture_output=True, text=True).stdout or ""  # Windows: fc-list may return no decodable output
         if "Sans" not in ja:
             print("WARNING: no Japanese sans font found — JP text will render with Chinese glyph "
                   "variants. Install a Japanese font, e.g. on Debian/Ubuntu: sudo apt-get install fonts-noto-cjk\n"
